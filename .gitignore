@@ -4,4 +4,5 @@ src/llm/__pycache__
 src/folder_ingestion/__pycache__
 src/retrieval/__pycache__
 src/retrieval/__pycache__
+src/tools/__pycache__
 data/
