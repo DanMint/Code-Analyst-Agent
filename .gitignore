@@ -1,3 +1,4 @@
 src/__pycache__
 src/agent/__pycache__
 src/llm/__pycache__
+src/folder_ingestion/__pycache__
