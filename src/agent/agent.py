@@ -3,12 +3,13 @@ from langchain_core.messages import HumanMessage
 
 from src.agent.nodes import AgentNodes
 from src.agent.graph import build_graph
+from src.llm.model import create_basic_model
 
 class CodeAnalystAgent:
-    def __init__(self, model: str, system_prompt: str, tempreture: float):
-        self.llm = ChatOllama(
+    def __init__(self, model: str, system_prompt: str, temperature: float):
+        self.llm = create_basic_model(
             model = model,
-            tempreture = tempreture,
+            temperature = temperature,
         )
 
         # initialize node functions
@@ -31,7 +32,7 @@ class CodeAnalystAgent:
         return result["messages"][-1].content
 
 def main():
-    CAA = CodeAnalystAgent(model="llama3.1:8b", tempreture=0, system_prompt="You are a helpful assistant")
+    CAA = CodeAnalystAgent(model="llama3.1:8b", temperature=0, system_prompt="You are a helpful assistant")
 
     print(CAA.communicate("How are you?"))
 
