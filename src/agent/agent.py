@@ -1,6 +1,6 @@
 from langchain_core.messages import HumanMessage
 
-from src.llm.model import create_model
+from src.llm.model import create_basic_model
 from src.agent.nodes import AgentNodes
 from src.agent.graph import build_graph
 
@@ -19,7 +19,7 @@ class CodeAnalystAgent:
         self.project_context = project_context
         self.project_id = project_context.project_id
 
-        self.llm = create_model(
+        self.llm = create_basic_model(
             model=model,
             temperature=temperature
         )

@@ -10,7 +10,7 @@ class ProjectRetriever:
             raise ValueError("Project ID is requiered")
 
         if k < 1:
-            return ValueError("K must be positive")
+            raise ValueError("K must be positive")
 
         return self.vector_store.similarity_search(
             query=query,
