@@ -7,4 +7,5 @@ src/retrieval/__pycache__
 src/tools/__pycache__
 src/memory/__pycache__
 src/projects/__pycache__/
+src/frontend/__pycache__
 data/
