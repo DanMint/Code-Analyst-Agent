@@ -8,9 +8,13 @@ MAX_LINE_CHARS = 1000
 
 def create_file_tools(context: ProjectContext):
 
-    @tool
+    @tool(parse_docstring=True)
     def read_file(file_path: str) -> dict:
-        """Read the first page of a source file in the imported project."""
+        """Read the first 120 lines of a file in the imported project.
+
+        Args:
+            file_path: Project-relative path exactly as shown by get_project_tree, e.g. "src/robot_controller/controller.py".
+        """
 
         content = context.read_text(file_path)
         lines = content.splitlines()
@@ -28,9 +32,15 @@ def create_file_tools(context: ProjectContext):
             )
         }
 
-    @tool
+    @tool(parse_docstring=True)
     def read_file_lines(file_path: str, start_line: int, end_line: int) -> dict:
-        """Read a specific range of source code lines from a project file."""
+        """Read a specific range of lines from a project file.
+
+        Args:
+            file_path: Project-relative path exactly as shown by get_project_tree.
+            start_line: First line to read, starting at 1.
+            end_line: Last line to read (at most 120 lines are returned).
+        """
         content = context.read_text(file_path)
         lines = content.splitlines()
 

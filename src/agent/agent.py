@@ -1,4 +1,5 @@
 from langchain_core.messages import HumanMessage
+from langgraph.errors import GraphRecursionError
 
 from src.llm.model import create_basic_model
 from src.agent.nodes import AgentNodes
@@ -35,7 +36,8 @@ class CodeAnalystAgent:
 
         self.nodes = AgentNodes(
             llm=self.llm_with_tools,
-            system_prompt=system_prompt
+            system_prompt=system_prompt,
+            tools=self.tools
         )
 
         self.conversation_memory = ConversationMemory()
@@ -55,15 +57,18 @@ class CodeAnalystAgent:
 
         config["recursion_limit"] = 20
 
-        result = self.graph.invoke(
-            {
-                "messages": [
-                    HumanMessage(content=message)
-                ],
-                "project_id": self.project_id
-            },
-            config=config
-        )
+        try:
+            result = self.graph.invoke(
+                {
+                    "messages": [
+                        HumanMessage(content=message)
+                    ],
+                    "project_id": self.project_id
+                },
+                config=config
+            )
+        except GraphRecursionError:
+            return "I hit the tool-call limit before finishing. Try a narrower question."
 
         content = result["messages"][-1].content
 
