@@ -10,7 +10,7 @@ def build_graph(nodes: AgentNodes, tools: list, checkpointer):
     builder = StateGraph(AgentState)
 
     builder.add_node("chatbot", nodes.chatbot)
-    builder.add_node("tools", ToolNode(tools))
+    builder.add_node("tools", ToolNode(tools, handle_tool_errors=(FileNotFoundError, ValueError)))
 
     builder.add_edge(START, "chatbot")
 
