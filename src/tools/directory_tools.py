@@ -52,7 +52,7 @@ def create_directory_tools(context: ProjectContext):
             parts = PurePosixPath(file_path).parts
             for depth, part in enumerate(parts):
 
-                if len(tree) >= 200:
+                if len(tree) >= 600:
                     return "\n".join(
                         tree + ["[Tree truncated]"]
                     )
