@@ -22,9 +22,7 @@ def load_folder(folder_path: str) -> list[Path]:
         ]
 
         for filename in filenames:
-
             path = Path(directory) / filename
-
             if is_allowed_file(path):
                 files.append(path)
 
